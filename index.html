@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>子銘＆佳貞 蜜月行程｜奧地利＆捷克</title>
+<style>
+:root { --bg:#fff7f2; --card:#ffffff; --ink:#26211f; --muted:#716966; --line:#eadbd3; --accent:#c85f55; --accent2:#7a4f43; --dark:#392f2b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif; color:var(--ink); background:linear-gradient(180deg,#fff7f2,#ffffff 36%); line-height:1.58; }
+header { padding:18px 16px 14px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:4; }
+.hero { max-width:840px; margin:0 auto; }
+h1 { margin:0 0 4px; font-size:30px; line-height:1.22; letter-spacing:.02em; }
+.subtitle { color:var(--accent2); font-size:21px; font-weight:900; margin-bottom:12px; }
+.clock-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.clock { background:#fff7f4; border:1px solid #f0ddd6; border-radius:16px; padding:10px; }
+.clock b { display:block; font-size:17px; color:var(--accent2); margin-bottom:2px; }
+.clock span { font-size:20px; font-weight:900; }
+main { max-width:900px; margin:0 auto; padding:14px 14px 80px; }
+.summary, .map-card, .flight-card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:16px; margin:12px 0; box-shadow:0 6px 18px rgba(60,30,20,.06); }
+.compact-map { padding:10px; }
+.summary { background:var(--dark); color:#fff; }
+.summary h2, .map-card h2, .flight-card h2 { margin:0 0 10px; font-size:24px; }
+.route { font-size:20px; color:#fff2ec; font-weight:700; }
+.status { font-size:18px; color:#f8dfd4; margin-top:10px; }
+.map-wrap { width:100%; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:#f8efe9; }
+.map-svg { width:100%; height:auto; display:block; }
+.map-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.map-links a { color:var(--accent2); background:#fff7f4; border:1px solid #f0ddd6; border-radius:999px; padding:11px 14px; text-decoration:none; font-weight:900; font-size:18px; }
+.flight-list { display:grid; gap:10px; }
+.flight { background:#fff7f4; border:1px solid #f0ddd6; border-radius:16px; padding:12px; }
+.flight b { display:block; font-size:21px; margin-bottom:5px; }
+.flight span { color:#4d4541; font-size:19px; font-weight:650; }
+.day-card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:16px; margin:12px 0; box-shadow:0 6px 18px rgba(60,30,20,.06); }
+.day-card.hidden-day { display:none; }
+.day-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.day-head-left { flex:1; min-width:0; }
+.country-box { background:#fff7f4; border:1px solid #f0ddd6; border-radius:16px; padding:8px 12px; min-width:150px; text-align:center; flex-shrink:0; }
+.country-label { display:block; color:var(--muted); font-size:16px; font-weight:900; margin-bottom:2px; }
+.country-value { display:block; color:var(--accent2); font-size:24px; font-weight:900; line-height:1.25; }
+.pill { display:inline-block; background:#f5d7d1; color:#763a34; border-radius:999px; padding:5px 11px; font-weight:900; font-size:18px; margin-right:8px; }
+.date { color:var(--muted); font-size:19px; font-weight:900; }
+.day-card h2 { margin:12px 0 8px; font-size:26px; line-height:1.35; }
+.details { margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; }
+.details h3 { font-size:21px; margin:0 0 6px; }
+ul { margin:6px 0 0; padding-left:20px; }
+li { margin:7px 0; font-size:20px; }
+.footer { color:var(--muted); font-size:17px; text-align:center; padding:14px; }
+.empty { display:none; background:#fff; border:1px solid var(--line); border-radius:22px; padding:18px; margin:12px 0; text-align:center; color:var(--muted); }
+@media (max-width:520px) {
+  h1 { font-size:27px; }
+  .clock-grid { grid-template-columns:1fr; }
+  .day-card, .summary, .map-card, .flight-card { border-radius:20px; padding:16px; }
+  .day-card h2 { font-size:24px; }
+  .route, li { font-size:20px; }
+  .country-box { min-width:138px; padding:8px 10px; }
+  .country-label { font-size:15px; }
+  .country-value { font-size:21px; }
+  .map-links { display:grid; grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<h1>子銘＆佳貞 蜜月行程</h1>
+<div class="subtitle">奧地利 ＆ 捷克</div>
+<div class="clock-grid">
+<div class="clock"><b>現在台灣時間</b><span id="twTime">讀取中</span></div>
+<div class="clock"><b>現在國外當地時間</b><span id="euTime">讀取中</span></div>
+</div>
+</div>
+</header>
+<main>
+<section class="summary">
+<h2>路線概覽</h2>
+<div class="route">台灣 → 泰國（曼谷轉機） → 奧地利 → 德國 → 捷克 → 奧地利 → 泰國（曼谷轉機） → 台灣</div>
+<div class="status" id="tripStatus">依目前日期自動隱藏已結束的日期。</div>
+</section>
+<section aria-label="台灣、亞洲、歐洲、海洋相對位置示意圖" class="map-card compact-map">
+<div class="map-wrap">
+<svg class="map-svg" role="img" viewbox="0 0 900 520">
+<rect fill="#f6eee8" height="520" width="900"></rect>
+<text fill="#8c9aaa" font-size="30" font-weight="900" text-anchor="middle" x="92" y="92">大西洋</text>
+<text fill="#8c9aaa" font-size="32" font-weight="900" text-anchor="middle" x="462" y="414">印度洋</text>
+<text fill="#8c9aaa" font-size="32" font-weight="900" text-anchor="middle" x="802" y="350">太平洋</text>
+<text fill="#7a4f43" font-size="42" font-weight="900" text-anchor="middle" x="210" y="64">歐洲</text>
+<text fill="#7a4f43" font-size="42" font-weight="900" text-anchor="middle" x="640" y="64">亞洲</text>
+<path d="M70 170 C105 95 205 75 285 120 C355 160 335 240 270 285 C205 330 105 300 70 240 Z" fill="#d8c4ba" stroke="#ad9284" stroke-width="3"></path>
+<path d="M330 110 C445 55 610 70 745 135 C835 180 855 285 775 355 C665 455 500 420 405 345 C300 260 245 165 330 110 Z" fill="#e2cfc6" stroke="#ad9284" stroke-width="3"></path>
+<path d="M480 115 C525 130 555 155 570 190" fill="none" opacity=".6" stroke="#ad9284" stroke-linecap="round" stroke-width="8"></path>
+<circle cx="205" cy="220" fill="#7a4f43" r="14"></circle>
+<circle cx="225" cy="205" fill="#7a4f43" r="12"></circle>
+<circle cx="760" cy="285" fill="#c85f55" r="15"></circle>
+<line stroke="#c85f55" stroke-dasharray="13 10" stroke-width="5" x1="760" x2="225" y1="285" y2="205"></line>
+<line stroke="#c85f55" stroke-dasharray="13 10" stroke-width="5" x1="225" x2="205" y1="205" y2="220"></line>
+<text fill="#26211f" font-size="35" font-weight="900" text-anchor="middle" x="198" y="270">奧地利</text>
+<text fill="#26211f" font-size="35" font-weight="900" text-anchor="middle" x="230" y="178">捷克</text>
+<text fill="#26211f" font-size="38" font-weight="900" text-anchor="middle" x="760" y="336">台灣</text>
+</svg>
+</div>
+</section>
+<section class="flight-card">
+<h2>航班資訊</h2>
+<div class="flight-list">
+<div class="flight"><b>去程：BR061</b><span>台北 TPE → 維也納 VIE，中停曼谷｜05/23 22:40 出發，05/24 08:40 抵達</span></div>
+<div class="flight"><b>回程：BR062</b><span>維也納 VIE → 台北 TPE，中停曼谷｜06/03 16:00 出發，06/04 13:25 抵達</span></div>
+</div>
+</section>
+<section id="days">
+<article class="day-card flight-day" data-date="2026-05-23" id="day1">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 1</span><span class="date">05/23（六）</span></div>
+<div aria-label="所在國家：台灣 → 泰國 → 奧地利" class="country-box"><span class="country-label">國家</span><span class="country-value">台灣 → 泰國 → 奧地利</span></div></div>
+<h2>台北 / 中停曼谷 / 維也納</h2>
+
+<div class="details"><ul><li>BR061 台北 TPE → 維也納 VIE（中停曼谷）22:40 / 08:40+1</li><li>飛往奧地利首都維也納。</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-24" id="day2">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 2</span><span class="date">05/24（日）</span></div>
+<div aria-label="所在國家：奧地利" class="country-box"><span class="country-label">國家</span><span class="country-value">奧地利</span></div></div>
+<h2>維也納－哈斯達特－薩茲卡瑪谷</h2>
+
+<div class="details"><ul><li>哈斯達特 Hallstatt 湖畔小鎮</li><li>薩茲卡瑪谷 Salzkammergut 高山湖區</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-25" id="day3">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 3</span><span class="date">05/25（一）</span></div>
+<div aria-label="所在國家：奧地利、德國" class="country-box"><span class="country-label">國家</span><span class="country-value">奧地利、德國</span></div></div>
+<h2>薩茲卡瑪谷－國王湖遊船－鹽礦－薩茲卡瑪谷</h2>
+
+<div class="details"><ul><li>國王湖遊船 Königssee</li><li>聖巴塔羅美教堂景觀</li><li>鹽礦體驗 Salt Mine</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-26" id="day4">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 4</span><span class="date">05/26（二）</span></div>
+<div aria-label="所在國家：奧地利" class="country-box"><span class="country-label">國家</span><span class="country-value">奧地利</span></div></div>
+<h2>薩茲卡瑪谷－薩爾茲堡</h2>
+
+<div class="details"><ul><li>莫札特故居、穀物小巷</li><li>米拉貝爾宮花園</li><li>城堡纜車與薩爾茲堡城堡</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-27" id="day5">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 5</span><span class="date">05/27（三）</span></div>
+<div aria-label="所在國家：捷克" class="country-box"><span class="country-label">國家</span><span class="country-value">捷克</span></div></div>
+<h2>薩爾茲堡－庫倫洛夫</h2>
+
+<div class="details"><ul><li>庫倫洛夫 Krumlov 中世紀小鎮</li><li>庫倫洛夫城堡 Krumlov Castle</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-28" id="day6">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 6</span><span class="date">05/28（四）</span></div>
+<div aria-label="所在國家：捷克" class="country-box"><span class="country-label">國家</span><span class="country-value">捷克</span></div></div>
+<h2>庫倫洛夫－布拉特納－瑪麗安斯凱</h2>
+
+<div class="details"><ul><li>布拉特納城堡 Castle Blatná</li><li>瑪麗安斯凱 Mariánské Lázně 溫泉迴廊</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-29" id="day7">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 7</span><span class="date">05/29（五）</span></div>
+<div aria-label="所在國家：捷克" class="country-box"><span class="country-label">國家</span><span class="country-value">捷克</span></div></div>
+<h2>瑪麗安斯凱－卡洛維瓦利－布拉格</h2>
+
+<div class="details"><ul><li>卡洛維瓦利 Karlovy Vary 溫泉迴廊</li><li>抵達布拉格 Prague</li><li>舊城廣場 Old Town Square</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-30" id="day8">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 8</span><span class="date">05/30（六）</span></div>
+<div aria-label="所在國家：捷克" class="country-box"><span class="country-label">國家</span><span class="country-value">捷克</span></div></div>
+<h2>布拉格：古董車、城堡區、伏爾他瓦河遊船</h2>
+
+<div class="details"><ul><li>經典古董車 Vintage Car</li><li>布拉格城堡區、古皇宮、黃金小徑</li><li>聖維特大教堂</li><li>伏爾他瓦河遊船</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-05-31" id="day9">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 9</span><span class="date">05/31（日）</span></div>
+<div aria-label="所在國家：捷克" class="country-box"><span class="country-label">國家</span><span class="country-value">捷克</span></div></div>
+<h2>布拉格：市政府天文鐘、半日自由活動</h2>
+
+<div class="details"><ul><li>市政府天文鐘 Astronomical Clock</li><li>布拉格舊城區自由活動</li><li>巴黎精品大街、瓦茲拉夫廣場購物推薦</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-06-01" id="day10">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 10</span><span class="date">06/01（一）</span></div>
+<div aria-label="所在國家：捷克 → 奧地利" class="country-box"><span class="country-label">國家</span><span class="country-value">捷克 → 奧地利</span></div></div>
+<h2>布拉格－帖契－維也納</h2>
+
+<div class="details"><ul><li>帖契 Telč：市政廣場、迴廊街道、護城湖岸</li><li>抵達維也納 Vienna</li></ul></div>
+</article>
+<article class="day-card" data-date="2026-06-02" id="day11">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 11</span><span class="date">06/02（二）</span></div>
+<div aria-label="所在國家：奧地利" class="country-box"><span class="country-label">國家</span><span class="country-value">奧地利</span></div></div>
+<h2>維也納：熊布朗宮、自由活動</h2>
+
+<div class="details"><ul><li>聖史蒂芬大教堂、市立公園、霍夫堡皇宮</li><li>熊布朗宮 Schönbrunn Palace</li><li>維也納市區自由活動</li></ul></div>
+</article>
+<article class="day-card flight-day" data-date="2026-06-03" id="day12">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 12</span><span class="date">06/03（三）</span></div>
+<div aria-label="所在國家：奧地利 → 泰國 → 台灣" class="country-box"><span class="country-label">國家</span><span class="country-value">奧地利 → 泰國 → 台灣</span></div></div>
+<h2>維也納 / 中停曼谷 / 台北</h2>
+
+<div class="details"><ul><li>BR062 維也納 VIE → 台北 TPE（中停曼谷）16:00 / 13:25+1</li><li>整理紀念品與回憶，踏上歸途。</li></ul></div>
+</article>
+<article class="day-card flight-day" data-date="2026-06-04" id="day13">
+<div class="day-head">
+<div class="day-head-left"><span class="pill">Day 13</span><span class="date">06/04（四）</span></div>
+<div aria-label="所在國家：台灣" class="country-box"><span class="country-label">國家</span><span class="country-value">台灣</span></div></div>
+<h2>台北</h2>
+
+<div class="details"><ul><li>BR062 抵達台北 TPE 13:25</li><li>旅程結束，返回台灣。</li></ul></div>
+</article>
+</section>
+<div class="empty" id="emptyMsg">行程已全部結束。</div>
+<p class="footer">實際航班、集合時間與飯店仍以旅行社最終通知為準。</p>
+</main>
+<script>
+const tripStart = '2026-05-23';
+const tripEnd = '2026-06-04';
+const cards = [...document.querySelectorAll('.day-card')];
+function dateInTZ(timeZone) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+  const obj = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return `${obj.year}-${obj.month}-${obj.day}`;
+}
+function timeInTZ(timeZone) {
+  return new Intl.DateTimeFormat('zh-TW', { timeZone, month:'2-digit', day:'2-digit', weekday:'short', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(new Date());
+}
+function updateClocks() {
+  document.getElementById('twTime').textContent = timeInTZ('Asia/Taipei');
+  document.getElementById('euTime').textContent = timeInTZ('Europe/Vienna');
+}
+function filterDays() {
+  const today = dateInTZ('Asia/Taipei');
+  const status = document.getElementById('tripStatus');
+  let visible = 0;
+  cards.forEach(card => {
+    const d = card.dataset.date;
+    const hide = today > d;
+    card.classList.toggle('hidden-day', hide);
+    if (!hide) visible++;
+  });
+  if (today < tripStart) {
+    cards.forEach(card => card.classList.remove('hidden-day'));
+    visible = cards.length;
+    status.textContent = '行程尚未開始，目前顯示全部行程。';
+  } else if (today > tripEnd) {
+    status.textContent = '行程已結束。';
+  } else {
+    status.textContent = '已自動隱藏今天以前已結束的日期。';
+  }
+  document.getElementById('emptyMsg').style.display = visible ? 'none' : 'block';
+}
+updateClocks();
+filterDays();
+setInterval(updateClocks, 1000);
+</script>
+</body>
+</html>
